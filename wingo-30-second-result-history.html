@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WinGo 30 Second Result History — How to Read and Match Every Period</title>
+<meta name="description" content="A plain guide to the WinGo 30 second result history: what each row shows, how to match the 17-digit period, why old results do not predict the next draw, and a 5-step daily check.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://xxdragomod.github.io/wingo-30-second-result-history.html">
+<style>
+:root{--bg:#0b0d12;--panel:#12151d;--line:#222836;--text:#e8edf6;--muted:#9aa7bd;--accent:#4ade80}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:48px 20px 80px}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.25;margin:0 0 12px}
+h2{font-size:clamp(19px,3.4vw,23px);margin:36px 0 10px}
+p,li{color:var(--text)}
+.lead{color:var(--muted);font-size:17px;margin:0 0 8px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:22px 0}
+.panel h3{margin:0 0 8px;font-size:16px}
+ul,ol{padding-left:22px}
+li{margin:6px 0;color:var(--muted)}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(74,222,128,.35)}
+a:hover{border-bottom-color:var(--accent)}
+footer{margin-top:44px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:14px}
+code{background:#1b2230;padding:1px 6px;border-radius:5px;font-size:14px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:9px 10px;text-align:left}
+th{background:var(--panel);color:var(--text)}
+td{color:var(--muted)}
+@media(prefers-color-scheme:light){:root{--bg:#f7f8fb;--panel:#fff;--line:#dfe4ee;--text:#141923;--muted:#4c576b}}
+</style>
+</head>
+<body>
+<main>
+  <h1>WinGo 30 Second Result History: How to Read and Match Every Period</h1>
+  <p class="lead">The result table is the most-used screen in a 30-second colour game — and the most misread. Here is what every row actually contains, how to verify you are looking at the right round, and what the history can and cannot tell you.</p>
+
+  <h2>What a WinGo 30s history row shows</h2>
+  <p>Each completed round leaves one row with five useful fields:</p>
+  <table>
+    <thead><tr><th>Field</th><th>What it means</th></tr></thead>
+    <tbody>
+      <tr><td>Period number</td><td>The 17-digit ID of that round. It is the only reliable key — the same last three digits repeat many times a day.</td></tr>
+      <tr><td>Time</td><td>When the round closed, normally shown in IST (UTC+5:30). Useful for spotting an outdated screen.</td></tr>
+      <tr><td>Number</td><td>The result digit from 0–9. 0–4 are SMALL, 5–9 are BIG.</td></tr>
+      <tr><td>Size</td><td>BIG or SMALL, derived from the same digit.</td></tr>
+      <tr><td>Colour</td><td>Red, Green or Violet. 0 and 5 also carry Violet, which is why colour odds differ from size odds.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>How to match your app with a history page in 5 steps</h2>
+  <ol>
+    <li><strong>Check the room first.</strong> 30 second, 1 minute, 3 minute and 5 minute rooms have separate draw cycles. A period from one room will never match another.</li>
+    <li><strong>Compare the full 17-digit period.</strong> Not the last 3 or 5 digits, and not just the clock time.</li>
+    <li><strong>Wait 2–5 seconds after the timer hits zero.</strong> Results reach the public source slightly after the round closes, so an instant refresh can still show the old row.</li>
+    <li><strong>Check the time zone.</strong> Day boundaries follow IST; a phone set to another zone can make the first period of the day look out of order.</li>
+    <li><strong>Reload once if rows look stuck.</strong> Slow mobile data can leave an old table on screen; a single refresh fixes it.</li>
+  </ol>
+
+  <h2>Three things the history is good for</h2>
+  <div class="panel">
+    <h3>1. Verifying timing, not predicting outcomes</h3>
+    <p>The 30-second cycle gives roughly 25 seconds before the lock. Watching the countdown and the period together stops the most common beginner mistake: placing a bet on a round that already closed.</p>
+    <h3>2. Counting what actually happened</h3>
+    <p>Over 20–30 rows you can count BIG vs SMALL, Red vs Green vs Violet, and the longest run of one result. That is an honest description of the past.</p>
+    <h3>3. Checking your own record</h3>
+    <p>A visible list of every round makes selective memory harder. Compare your real wins and losses against what you remember — this is the part most players skip.</p>
+  </div>
+
+  <h2>What the history cannot do</h2>
+  <p>It cannot predict the next draw. Every WinGo round is an independent random draw. A run of five SMALL results does not make BIG "due"; the next round still follows the same odds as the first. Any tool that reads a pattern from the table and promises a higher win rate is describing a rule about the past, not information about the future.</p>
+  <p>The house edge in colour prediction is built into the payout, not into the result history. BIG and SMALL pay about 1.96x on an even chance, Red and Green about 1.96x on roughly 40%, Violet about 4.41x on roughly 20%. Short 30-second rounds simply mean more decisions per hour, which makes discipline more important — not less.</p>
+
+  <h2>What a browser-based tracker can honestly help with</h2>
+  <p>A tracker can save you manual work: showing the live period from the public source, displaying the last results in one clean table, and making a stale screen obvious by printing the full 17-digit period. What it cannot do is change the odds or guarantee a win, and any site claiming 100% accuracy is marketing, not maths.</p>
+  <p>The full round-structure write-up, timer breakdown and a printable practice plan are on the main guide: <a href="https://dragopredictor.bond/wingo-30s-prediction/">WinGo 30 Second Prediction — round timing and result history</a>. For the bigger picture of what predictor apps can and cannot do, see <a href="https://dragopredictor.bond/wingo-predictor/">WinGo Predictor explained</a>, the <a href="https://dragopredictor.bond/colour-trading/">colour trading risk guide</a>, and the <a href="https://dragopredictor.bond/faq/">WinGo FAQ</a>. Room comparisons: <a href="/">30-second, 1-minute, 3-minute and 5-minute cycles</a>.</p>
+
+  <h2>Quick FAQ</h2>
+  <h3>Why does my result not match the history page?</h3>
+  <p>In most cases it is one of three things: the wrong room is open, the app is still showing the previous round because the result takes a few seconds to arrive, or only part of the period number was compared.</p>
+  <h3>Is a long streak a signal to bet the opposite?</h3>
+  <p>No. Independent draws do not balance out on a schedule. A long streak is memorable, but it does not change the odds of the next round.</p>
+  <h3>Which room is safest?</h3>
+  <p>None is "safe" — the payout edge is the same in every room. Slower rooms only reduce how many decisions you make per hour.</p>
+
+  <footer>
+    <p>Maintained alongside <a href="https://dragopredictor.bond/">dragopredictor.bond</a>. Educational content only — not betting advice. Colour prediction is gambling; play only if it stays entertainment and only where allowed by law (18+).</p>
+  </footer>
+</main>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Article","headline":"WinGo 30 Second Result History: How to Read and Match Every Period","description":"A plain guide to the WinGo 30 second result history: row fields, matching the 17-digit period, and what the history can and cannot tell you.","author":{"@type":"Organization","name":"DRAGO PREDICTOR","url":"https://dragopredictor.bond/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://xxdragomod.github.io/wingo-30-second-result-history.html"}},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Why does my WinGo 30 second result not match the history page?","acceptedAnswer":{"@type":"Answer","text":"Usually the wrong room is open, the app still shows the previous round for a few seconds, or only part of the 17-digit period number was compared."}},
+{"@type":"Question","name":"Does a long BIG or SMALL streak mean the opposite is due?","acceptedAnswer":{"@type":"Answer","text":"No. Each draw is independent; a streak does not change the odds of the next round."}},
+{"@type":"Question","name":"Which WinGo room is safest?","acceptedAnswer":{"@type":"Answer","text":"None is safe — the payout edge is the same across rooms. Slower rooms only reduce the number of decisions per hour."}}
+]}
+]}
+</script>
+</body>
+</html>
