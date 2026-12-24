@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WinGo BIG SMALL Prediction — How to Read the Signal and Confidence</title>
+<meta name="description" content="What a WinGo BIG/SMALL prediction actually is: how the size label is derived from the number, what confidence does and does not mean, and the honest limits of every signal tool.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://xxdragomod.github.io/wingo-big-small-prediction.html">
+<style>
+:root{--bg:#0b0d12;--panel:#12151d;--line:#222836;--text:#e8edf6;--muted:#9aa7bd;--accent:#4ade80}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:48px 20px 80px}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.25;margin:0 0 12px}
+h2{font-size:clamp(19px,3.4vw,23px);margin:36px 0 10px}
+p,li{color:var(--text)}
+.lead{color:var(--muted);font-size:17px;margin:0 0 8px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:22px 0}
+.panel h3{margin:0 0 8px;font-size:16px}
+ul,ol{padding-left:22px}
+li{margin:6px 0;color:var(--muted)}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(74,222,128,.35)}
+a:hover{border-bottom-color:var(--accent)}
+footer{margin-top:44px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:14px}
+code{background:#1b2230;padding:1px 6px;border-radius:5px;font-size:14px}
+@media(prefers-color-scheme:light){:root{--bg:#f7f8fb;--panel:#fff;--line:#dfe4ee;--text:#141923;--muted:#4c576b}}
+</style>
+</head>
+<body>
+<main>
+  <h1>WinGo BIG SMALL Prediction: How to Read the Signal and Confidence</h1>
+  <p class="lead">Every WinGo-style game reduces its result to one of two labels: BIG (numbers 5–9) or SMALL (0–4). This page explains exactly where that label comes from, what a prediction signal adds, and what confidence honestly means.</p>
+
+  <h2>Where BIG and SMALL come from</h2>
+  <p>The draw produces a single digit from 0 to 9. The size label is a direct translation of that digit:</p>
+  <ul>
+    <li><strong>SMALL:</strong> 0, 1, 2, 3, 4 — five of the ten numbers.</li>
+    <li><strong>BIG:</strong> 5, 6, 7, 8, 9 — the other five.</li>
+  </ul>
+  <p>Because both sides cover exactly five numbers, the base chance is 50/50 before any payout adjustment. Colour prediction is a separate label derived from the same digit (Red/Green, with 0 and 5 also carrying Violet), which is why its odds differ.</p>
+
+  <h2>What a prediction signal is</h2>
+  <p>A signal tool looks at recent results — usually the last 20–50 rounds — and outputs its best guess for the next size label plus a confidence score. Mechanically it is statistics: ratios, streak lengths, transition counts and similar summaries of the recent sequence. It is not access to the draw itself, which is generated server-side after the bet window closes.</p>
+  <div class="panel">
+    <h3>How to read a signal card</h3>
+    <ol>
+      <li><strong>Period first.</strong> The signal belongs to one specific 17-digit period. If your game app shows a different period, the signal is stale — ignore it.</li>
+      <li><strong>Direction second.</strong> BIG or SMALL is the tool's guess for that period only.</li>
+      <li><strong>Confidence third.</strong> Higher confidence means the recent pattern was cleaner (e.g. a stable ratio), not that this round is more likely to win.</li>
+    </ol>
+  </div>
+
+  <h2>What confidence does and does not mean</h2>
+  <p>On a fair, independent draw, no pre-round reading changes the 50/50 base rate. A "70% confidence" display describes how consistent the recent sequence looked to the model; it is not a 70% chance for the next round, and it is certainly not a guarantee. Any tool advertising 95–100% accuracy is selling marketing, not mathematics — live audits of honest tools cluster around 48–52% over large samples, exactly what independent draws predict.</p>
+  <p>The payout is where the edge lives: BIG/SMALL typically pays about 1.96x on an even chance, so even a perfect 50% hit rate loses about 2% per round on average. No signal reading removes that edge; session limits and fixed stakes only control how fast it applies.</p>
+
+  <h2>A practical way to use signals</h2>
+  <ol>
+    <li>Use the signal as a checklist prompt (period verified, room correct, timer phase right), not as an instruction.</li>
+    <li>Keep stakes fixed per round; never raise stakes after a loss to "recover" — that is the fastest way to turn variance into a large loss.</li>
+    <li>Write down signal vs result for a few hundred rounds. Your own log is the only honest accuracy measure.</li>
+    <li>Skip rounds freely. There is no rule that you must bet every 30 seconds.</li>
+  </ol>
+  <p>For the full room-by-room breakdowns see the main guides: <a href="https://dragopredictor.bond/wingo-30s-prediction/">WinGo 30 Second Prediction</a>, <a href="https://dragopredictor.bond/wingo-predictor/">what a predictor tool can and cannot do</a>, the <a href="https://xxdragomod.github.io/wingo-30-second-timer.html">30-second timer guide</a>, the <a href="https://xxdragomod.github.io/wingo-30-second-result-history.html">result history guide</a> and the <a href="https://dragopredictor.bond/faq/">FAQ</a>.</p>
+
+  <footer>
+    <p>Maintained alongside <a href="https://dragopredictor.bond/">dragopredictor.bond</a>. Educational content only — not betting advice. Colour prediction is gambling; if it stops being entertainment, stop playing (18+).</p>
+  </footer>
+</main>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Article","headline":"WinGo BIG SMALL Prediction: How to Read the Signal and Confidence","description":"How the BIG/SMALL label is derived from the drawn digit, what a prediction signal and its confidence honestly mean, and the limits of every signal tool.","author":{"@type":"Organization","name":"DRAGO PREDICTOR","url":"https://dragopredictor.bond/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://xxdragomod.github.io/wingo-big-small-prediction.html"}},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What does BIG and SMALL mean in WinGo?","acceptedAnswer":{"@type":"Answer","text":"Numbers 5-9 are BIG and 0-4 are SMALL. Each side covers five of the ten digits, so the base chance is 50/50 before payout adjustments."}},
+{"@type":"Question","name":"Does high confidence mean a higher chance of winning?","acceptedAnswer":{"@type":"Answer","text":"No. Confidence describes how consistent the recent pattern looked to the model. On an independent draw it does not change the 50/50 base rate for the next round."}},
+{"@type":"Question","name":"Can a prediction tool beat the house edge?","acceptedAnswer":{"@type":"Answer","text":"No tool changes the payout edge (about 1.96x on an even chance). Honest tools cluster near 50% over large samples; stake and session limits only control exposure."}}
+]}
+]}
+</script>
+</body>
+</html>
