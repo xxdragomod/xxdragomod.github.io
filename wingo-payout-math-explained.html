@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WinGo Payout Math — 1.96x, Violet 4.5x and Why Martingale Loses</title>
+<meta name="description" content="The arithmetic behind WinGo payouts: how 1.96x on BIG/SMALL, 4.5x on Violet and 9.8x on a single number create a built-in edge, and why a martingale ladder cannot remove it.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://xxdragomod.github.io/wingo-payout-math-explained.html">
+<style>
+:root{--bg:#0b0d12;--panel:#12151d;--line:#222836;--text:#e8edf6;--muted:#9aa7bd;--accent:#4ade80}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:48px 20px 80px}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.25;margin:0 0 12px}
+h2{font-size:clamp(19px,3.4vw,23px);margin:36px 0 10px}
+p,li{color:var(--text)}
+.lead{color:var(--muted);font-size:17px;margin:0 0 8px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:22px 0}
+.panel h3{margin:0 0 8px;font-size:16px}
+ul,ol{padding-left:22px}
+li{margin:6px 0;color:var(--muted)}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(74,222,128,.35)}
+a:hover{border-bottom-color:var(--accent)}
+footer{margin-top:44px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:14px}
+code{background:#1b2230;padding:1px 6px;border-radius:5px;font-size:14px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:9px 10px;text-align:left}
+th{background:var(--panel);color:var(--text)}
+td{color:var(--muted)}
+@media(prefers-color-scheme:light){:root{--bg:#f7f8fb;--panel:#fff;--line:#dfe4ee;--text:#141923;--muted:#4c576b}}
+</style>
+</head>
+<body>
+<main>
+  <h1>WinGo Payout Math: What 1.96x, 4.5x and 9.8x Actually Mean</h1>
+  <p class="lead">Most arguments about WinGo are about which colour or number to pick. The real answer is in the payout table, and it fits in a few lines of arithmetic. Here is the maths, with no predictions and no guarantees.</p>
+
+  <h2>The payout table in one place</h2>
+  <p>These are the standard payouts used by most 30-second colour prediction rooms. Your platform's rules are the final word, so check them in the app before betting.</p>
+  <table>
+    <thead><tr><th>Bet</th><th>Winning numbers</th><th>Win chance</th><th>Payout</th><th>Average return per ₹100</th></tr></thead>
+    <tbody>
+      <tr><td>BIG</td><td>5–9 (5 numbers)</td><td>50%</td><td>1.96x</td><td>−₹2</td></tr>
+      <tr><td>SMALL</td><td>0–4 (5 numbers)</td><td>50%</td><td>1.96x</td><td>−₹2</td></tr>
+      <tr><td>Red</td><td>5 even numbers</td><td>50%</td><td>1.96x</td><td>−₹2</td></tr>
+      <tr><td>Green</td><td>5 odd numbers</td><td>50%</td><td>1.96x</td><td>−₹2</td></tr>
+      <tr><td>Violet</td><td>0 and 5 (2 numbers)</td><td>20%</td><td>4.5x</td><td>−₹10</td></tr>
+      <tr><td>Single number</td><td>1 number</td><td>10%</td><td>9.8x</td><td>−₹2</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Why a fair payout would be 2.00x, not 1.96x</h2>
+  <p>A 50% event has fair odds of even money: stake ₹100, win ₹100, get ₹200 back. WinGo pays 1.96x, so a winning ₹100 bet returns ₹196 — a net profit of ₹96. Half the time you win ₹96; half the time you lose ₹100. Average it out:</p>
+  <p><code>(0.50 × 196) − 100 = −₹2 per ₹100 bet</code></p>
+  <p>That −2% is the house edge. It is not a fee taken at deposit, and it does not show up as a deduction on screen. It is built into the multiplier. The break-even win rate at 1.96x is <code>1 / 1.96 = 51.02%</code>, while the actual chance is 50%. That gap of about one percentage point per bet is the whole business model.</p>
+
+  <h2>The multiplier illusion on Violet and single numbers</h2>
+  <p>4.5x on Violet looks generous next to 1.96x, but Violet covers only two numbers out of ten. The arithmetic is <code>0.20 × 4.5 = 0.90</code>, so every ₹100 staked on Violet returns −₹10 on average — five times the edge of a BIG/SMALL bet. Single numbers at 9.8x have a 10% chance, which works out to <code>0.10 × 9.8 = 0.98</code>, or −₹2 per ₹100, the same as BIG/SMALL.</p>
+  <p>The lesson is simple: a bigger multiplier means a rarer event, not a better bet. Sizing your stake by how big the multiplier looks is one of the most common beginner mistakes.</p>
+
+  <h2>Why the martingale ladder fails</h2>
+  <p>Martingale doubles the stake after every loss so that one win recovers everything. On paper it looks unbeatable: you double ₹100 to ₹200, ₹400, ₹800 and so on. The problem is what happens during a normal losing streak.</p>
+  <table>
+    <thead><tr><th>Round after losses</th><th>Stake</th><th>Total staked so far</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>₹100</td><td>₹100</td></tr>
+      <tr><td>2</td><td>₹200</td><td>₹300</td></tr>
+      <tr><td>3</td><td>₹400</td><td>₹700</td></tr>
+      <tr><td>4</td><td>₹800</td><td>₹1,500</td></tr>
+      <tr><td>5</td><td>₹1,600</td><td>₹3,100</td></tr>
+      <tr><td>6</td><td>₹3,200</td><td>₹6,300</td></tr>
+      <tr><td>7</td><td>₹6,400</td><td>₹12,700</td></tr>
+      <tr><td>8</td><td>₹12,800</td><td>₹25,500</td></tr>
+      <tr><td>9</td><td>₹25,600</td><td>₹51,100</td></tr>
+    </tbody>
+  </table>
+  <p>After eight straight losses a ₹100 base has already committed ₹25,500, and the next bet alone is ₹25,600. At 50% per round, the chance of at least one 8-loss streak is about 10% in a 60-round session, about 20% in a 120-round session (one hour of the 30-second room), about 63% in 500 rounds, and about 86% in 1,000 rounds. A 10-loss streak — where the ladder needs ₹1,02,300 in total — appears in roughly 1 in 20 sessions of 120 rounds, and about 1 in 5 sessions of 500 rounds.</p>
+  <p>Each round is independent, so a loss does not make the next win more likely. The chance stays at 50%, while your stake doubles. That is why martingale does not change the expected value: it only trades many small wins for rare, account-ending losses. Many platforms also cap the maximum bet, which stops the ladder exactly when it is most expensive.</p>
+
+  <h2>A calmer way to use the numbers</h2>
+  <div class="panel">
+    <h3>Use the payout table to size risk, not to chase losses</h3>
+    <ul>
+      <li><strong>Fix the stake before the round starts.</strong> A common rule is 1–2% of your balance per round, never more.</li>
+      <li><strong>Never increase the bet after a loss.</strong> If you feel you need a bigger bet to "recover", stop for the day.</li>
+      <li><strong>Count decisions per hour, not just rupees.</strong> The 30-second room has 120 rounds an hour; the 5-minute room has 12. The edge per bet is the same, so faster rooms simply apply it more often.</li>
+      <li><strong>Treat Violet and single numbers as high-variance, not high-value.</strong> The payout is larger because the chance is smaller.</li>
+    </ul>
+  </div>
+
+  <h2>Check the numbers for your own stake</h2>
+  <p>The live calculator on the main site does this arithmetic for any amount and bet type: enter a stake, pick BIG/SMALL, a colour or a single number, and it shows the gross return, net profit, win chance, expected value and the martingale exposure table. Try it here: <a href="https://dragopredictor.bond/wingo-payout-calculator/">Wingo payout calculator</a>.</p>
+  <p>For how the round itself works and when the bet window closes, see the <a href="https://dragopredictor.bond/wingo-30s-prediction/">WinGo 30 second prediction guide</a>. To check past numbers against a live table, use <a href="https://dragopredictor.bond/wingo-result-history/">Wingo result history today</a>. And for why colour labels and payouts differ, read <a href="https://dragopredictor.bond/colour-trading/">colour trading explained</a>.</p>
+
+  <h2>Quick FAQ</h2>
+  <h3>Does a 1.96x payout mean I lose 2% of every bet?</h3>
+  <p>On average, yes — about ₹2 per ₹100 staked on BIG/SMALL over many rounds. Any single round still wins or loses in full; the 2% is the long-run expected value.</p>
+  <h3>Is Violet worth it because the payout is 4.5x?</h3>
+  <p>No. Violet wins about 20% of the time, so 0.20 × 4.5 = 0.90 — an average −₹10 per ₹100 staked, which is a larger edge than BIG/SMALL.</p>
+  <h3>Can changing rooms change the payout?</h3>
+  <p>The payout multipliers and win chances are the same in the 30-second, 1-minute, 3-minute and 5-minute rooms. Only the number of rounds per hour changes.</p>
+  <h3>Does any tool remove the house edge?</h3>
+  <p>No. The edge is in the payout multiplier, not in the result generator. A predictor or pattern tool cannot change the maths of a 1.96x payout on a 50% event.</p>
+
+  <footer>
+    <p>Maintained alongside <a href="https://dragopredictor.bond/">dragopredictor.bond</a>. Educational content only — not betting advice. Colour prediction is gambling; play only if it stays entertainment, only where allowed by law, and only if you are 18+.</p>
+  </footer>
+</main>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Article","headline":"WinGo Payout Math: What 1.96x, 4.5x and 9.8x Actually Mean","description":"The arithmetic behind WinGo payouts: 1.96x on BIG/SMALL, 4.5x on Violet, 9.8x on a single number, the built-in house edge, and why martingale ladders fail.","author":{"@type":"Organization","name":"DRAGO PREDICTOR","url":"https://dragopredictor.bond/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://xxdragomod.github.io/wingo-payout-math-explained.html"},"datePublished":"2026-12-30","dateModified":"2026-12-30"},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Does a 1.96x payout mean I lose 2% of every bet?","acceptedAnswer":{"@type":"Answer","text":"On average, yes: about 2 rupees per 100 staked on BIG/SMALL over many rounds. A single round still wins or loses in full; the 2% is the long-run expected value."}},
+{"@type":"Question","name":"Is Violet worth it because the payout is 4.5x?","acceptedAnswer":{"@type":"Answer","text":"No. Violet wins about 20% of the time, so 0.20 x 4.5 = 0.90, an average -10 rupees per 100 staked, a larger edge than BIG/SMALL."}},
+{"@type":"Question","name":"Can changing rooms change the payout?","acceptedAnswer":{"@type":"Answer","text":"No. Payout multipliers and win chances are the same in the 30-second, 1-minute, 3-minute and 5-minute rooms; only rounds per hour change."}},
+{"@type":"Question","name":"Does any tool remove the house edge?","acceptedAnswer":{"@type":"Answer","text":"No. The edge is in the payout multiplier, not the result generator; no predictor or pattern tool changes the maths of a 1.96x payout on a 50% event."}}
+]}
+]}
+</script>
+</body>
+</html>
